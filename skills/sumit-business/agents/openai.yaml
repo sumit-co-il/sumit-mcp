@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUMIT business workflows"
+  short_description: "Look up SUMIT records and review operating profit."
+  default_prompt: "Summarize my SUMIT operating profit by month for the last three full months."

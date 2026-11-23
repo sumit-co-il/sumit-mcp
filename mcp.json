@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sumit": {
+      "type": "streamable-http",
+      "url": "https://api.sumit.co.il/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "dc9089e99a7142c688aa0e564b3c5436",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "baseScopes": [
+              "full"
+            ],
+            "defaultScopes": [],
+            "oidcEnabled": false
+          }
+        }
+      }
+    }
+  }
+}

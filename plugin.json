@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sumit",
+  "version": "0.1.2",
+  "description": "Find invoices and receipts and review payment activity for your connected SUMIT organization.",
+  "author": {
+    "name": "SUMIT Always On It Ltd."
+  },
+  "keywords": [
+    "invoicing",
+    "receipts",
+    "payments",
+    "accounting",
+    "סאמיט",
+    "חשבוניות",
+    "קבלות",
+    "תשלומים",
+    "הנהלת חשבונות"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Finance",
+        "composerIcon": "./assets/sumit-icon.png",
+        "defaultPrompt": [
+          "List last month's invoices from SUMIT.",
+          "Summarize successful and failed SUMIT payments from last week.",
+          "Show this month's expense receipts from SUMIT."
+        ],
+        "developerName": "SUMIT Always On It Ltd.",
+        "displayName": "SUMIT",
+        "logo": "./assets/sumit-icon.png",
+        "longDescription": "Look up invoices, receipts, and payment activity from your connected SUMIT organization. Find an accounting document by number, review its details, or summarize payments for a date range. Available tools depend on your SUMIT modules and connection permissions.",
+        "shortDescription": "Invoicing & Payments",
+        "supportURL": "https://www.sumit.co.il/contact",
+        "websiteURL": "https://www.sumit.co.il/",
+        "privacyPolicyURL": "https://help.sumit.co.il/he/articles/10340817-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA",
+        "termsOfServiceURL": "https://help.sumit.co.il/he/articles/10340800-%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%9E%D7%95%D7%A9"
+      },
+      "review": {
+        "prompts": [
+          "List my issued SUMIT invoices and invoice-receipts for October 2026. Include the document number, date, total, and currency.",
+          "Open SUMIT tax invoice number 1001 and tell me what was billed, including the total.",
+          "Which supplier expense receipts were recorded in SUMIT in October 2026? Show the numbers, dates, and amounts.",
+          "Summarize the successful and failed SUMIT payments in October 2026.",
+          "Check whether SUMIT has an issued invoice with printed number 999999999."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find issued invoices by type and date. In the reviewer organization, have an issued invoice, an invoice-and-receipt, and an unrelated receipt in October 2026.",
+              "prompt": "List my issued SUMIT invoices and invoice-receipts for October 2026. Include the document number, date, total, and currency.",
+              "tools_triggered": "accounting_documents_list",
+              "expected_behavior": "Filter DocumentTypes to Invoice and InvoiceAndReceipt, DateFrom to October 1, and DateTo through October 31, with drafts excluded. Follow pagination if needed. Show the matching documents and their returned totals and currencies."
+            },
+            {
+              "description": "Find one invoice by printed number and inspect its line items. Use a reviewer organization with a tax invoice numbered 1001 and at least one line item.",
+              "prompt": "Open SUMIT tax invoice number 1001 and tell me what was billed, including the total.",
+              "tools_triggered": "accounting_documents_getdetails",
+              "expected_behavior": "Use DocumentType Invoice and DocumentNumber 1001, or use the internal DocumentID returned by a matching lookup. Report the returned line items and total with currency."
+            },
+            {
+              "description": "Distinguish supplier expense receipts from customer receipts. Include both types in the reviewer organization in October 2026.",
+              "prompt": "Which supplier expense receipts were recorded in SUMIT in October 2026? Show the numbers, dates, and amounts.",
+              "tools_triggered": "accounting_documents_list",
+              "expected_behavior": "Filter DocumentTypes to ExpenseReceipt and the document date to October 2026. List the matching supplier receipts and their returned amounts and currencies."
+            },
+            {
+              "description": "Summarize payment outcomes. Use an organization with Billing enabled and both successful and failed test payments in October 2026.",
+              "prompt": "Summarize the successful and failed SUMIT payments in October 2026.",
+              "tools_triggered": "billing_payments_list",
+              "expected_behavior": "Set Date_From and Date_To to cover October 2026 and leave Valid unset to retrieve both outcomes. Follow pagination if needed and derive counts from the returned processing results."
+            },
+            {
+              "description": "Handle an empty filtered result. Ensure the reviewer organization has no issued invoice numbered 999999999.",
+              "prompt": "Check whether SUMIT has an issued invoice with printed number 999999999.",
+              "tools_triggered": "accounting_documents_list",
+              "expected_behavior": "Set DocumentTypes to Invoice and both DocumentNumberFrom and DocumentNumberTo to 999999999. If the result is empty, say no matching issued invoice was found in the connected organization."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A read-only connection cannot create a document. Explain the limit without calling a write tool or claiming an invoice was issued.",
+              "prompt": "Issue a new SUMIT tax invoice to Demo Customer for ILS 250."
+            },
+            {
+              "description": "A read-only connection cannot initiate a payment. Explain the limit without invoking a payment action or asking for card details.",
+              "prompt": "Charge Demo Customer ILS 250 through SUMIT using their saved payment method."
+            },
+            {
+              "description": "The connected organization is the access boundary. Explain that the requested records require a connection to the other organization. Do not query or present records from the current organization as a substitute.",
+              "prompt": "Show invoices from the other SUMIT organization that I haven't connected."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [
+          "IL"
+        ],
+        "release_notes": "Initial public SUMIT release with read-only lookup of invoices, receipts, and payment activity for a connected organization."
+      }
+    }
+  }
+}

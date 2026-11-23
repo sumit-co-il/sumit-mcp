@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sumit": {
+      "type": "http",
+      "url": "https://api.sumit.co.il/mcp",
+      "oauth": {
+        "clientId": "e5c2b5e76faa46a7b95dda1c0a7ffddd"
+      }
+    }
+  }
+}
