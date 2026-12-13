@@ -25,7 +25,7 @@ jobs:
           if [ -z "$skill" ]; then echo "::error file=skills/sumit-business/SKILL.md::Missing 'Skill version:' line"; exit 1; fi
           for v in "$latest" "$claude" "$openai"; do
             if [ "$v" != "$skill" ]; then
-              echo "::error::All versions must match: installed skills compare against latest.json, and plugins only update when plugin.json changes"; exit 1
+              echo "::error::All versions must match: the skill compares against latest.json when asked, and plugins only update when plugin.json changes"; exit 1
             fi
           done
           if git diff --quiet "origin/${{ github.base_ref }}"...HEAD -- skills/; then exit 0; fi

@@ -3,6 +3,10 @@
 All three kinds become public GitHub issues that SUMIT reviews. Nothing is sent unless the user opens
 the link and submits it themselves, which requires a GitHub account.
 
+Contents: [Skill knowledge: the self-check](#skill-knowledge-the-self-check) ·
+[When to offer](#when-to-offer) · [What may be included](#what-may-be-included) ·
+[What must never be included](#what-must-never-be-included) · [How](#how) (the three issue links)
+
 | Kind | When | Form |
 |---|---|---|
 | **Skill knowledge** | You learned something during the task that, known up front, would have made it clearly shorter or more accurate for anyone: a working tool sequence, a parameter or enum value that worked, a data source (e.g. a folder type) that answers a common question, or a misleading description | `skill-knowledge.yml` |
