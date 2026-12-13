@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sumit",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Find invoices and receipts and review payment activity for your connected SUMIT organization.",
   "author": {
     "name": "SUMIT Always On It Ltd."
@@ -39,13 +39,6 @@
         "termsOfServiceURL": "https://help.sumit.co.il/he/articles/10340800-%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%9E%D7%95%D7%A9"
       },
       "review": {
-        "prompts": [
-          "List my issued SUMIT invoices and invoice-receipts for October 2026. Include the document number, date, total, and currency.",
-          "Open SUMIT tax invoice number 1001 and tell me what was billed, including the total.",
-          "Which supplier expense receipts were recorded in SUMIT in October 2026? Show the numbers, dates, and amounts.",
-          "Summarize the successful and failed SUMIT payments in October 2026.",
-          "Check whether SUMIT has an issued invoice with printed number 999999999."
-        ],
         "test_cases": {
           "positive": [
             {
@@ -99,7 +92,7 @@
         "countries": [
           "IL"
         ],
-        "release_notes": "Initial public SUMIT release with read-only lookup of invoices, receipts, and payment activity for a connected organization."
+        "release_notes": "0.1.5: The skill now recognizes Hebrew requests, maps SUMIT's numeric enum values, and no longer checks for updates on its own. Read-only lookup of invoices, receipts, and payment activity for a connected organization."
       }
     }
   }

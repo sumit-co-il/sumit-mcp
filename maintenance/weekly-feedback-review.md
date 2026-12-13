@@ -40,7 +40,7 @@ If an issue contains personal or business data, don't repeat it anywhere, and la
 5. If you changed the skill, bump the patch version (e.g. 0.1.4 → 0.1.5) in **all four** places:
    the `Skill version:` line in `SKILL.md`, `latest.json`, `.claude-plugin/plugin.json` and
    `plugin.json`. In `latest.json`, write up to 3 short `notes` describing what users will
-   notice; installed skills show them when they offer the update.
+   notice; the skill shows them when a user asks whether there is an update.
 6. If nothing is worth changing, don't open a PR. Label the reviewed issues `triaged` and stop.
 7. Otherwise create a branch `feedback/<YYYY-MM-DD>`, commit, and open a PR titled
    `Skill update from user feedback (<date>)` with these sections: **Changes** (each change, with

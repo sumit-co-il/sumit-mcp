@@ -4,6 +4,14 @@ The MCP tool schemas show enums as bare numbers. These names are verified agains
 SUMIT API schema (api.sumit.co.il swagger, v1) and live responses. Never guess a value that
 isn't listed here: if a schema offers values not in this file, say you're unsure and ask.
 
+Contents: [DocumentType](#documenttype-detailstype-documenttypes-documenttype) ·
+[DebtSettlementSource](#debtsettlementsource-debitsource-creditsource---both-required) ·
+[Search modes](#search-modes) · [DocumentPaymentType](#documentpaymenttype-paymentstype) ·
+[Language](#language-detailslanguage) · [DocumentCurrency](#documentcurrency-detailscurrency) ·
+[CompanyType](#companytype-website_companies_getdetails--companycompanytype) ·
+[Verified behaviour](#verified-behaviour) (debt sign, debt report, customer search mode, sending,
+numbering)
+
 ## DocumentType (`Details.Type`, `DocumentTypes`, `DocumentType`)
 
 | # | Name | Hebrew |

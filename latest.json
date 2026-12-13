@@ -1,9 +1,9 @@
 {
   "skill": "sumit-business",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "notes": [
-    "Knows SUMIT's enum values (document types, debt sources and more)",
-    "Checks for skill updates and helps install them",
-    "Suggests what it learned, and lets you report problems and request improvements"
+    "Triggers on Hebrew requests (חשבונית, קבלה, חוב, כרטסת and more)",
+    "Checks for updates only when you ask, and installs nothing itself",
+    "Knows SUMIT's enum values and verified shortcuts for reports"
   ]
 }

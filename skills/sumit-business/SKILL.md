@@ -1,11 +1,11 @@
 ---
 name: sumit-business
-description: Use the connected SUMIT app to find customers and invoices, check balances and payment status, prepare accounting actions, or summarize operating profit for the authorized company.
+description: Use when the user works with SUMIT (סאמיט) through the connected SUMIT tools, in Hebrew or English - finding customers, invoices, receipts, credit notes, quotes or expense documents; checking who owes money, a customer's balance or ledger, or payment status; issuing, sending or cancelling a document; or summarizing income, expenses and operating profit for a period. Trigger words include חשבונית, חשבונית מס, קבלה, חשבונית מס קבלה, חשבונית זיכוי, זיכוי, הצעת מחיר, דרישת תשלום, לקוח, ספק, הוצאה, חוב, חייבים, יתרה, כרטסת, תשלום, סליקה, רווח, דוח, סאמיט, SUMIT, invoice, receipt, credit note, quote, customer, debt, balance, ledger, payment. Maps the numeric enum values the tools expect (document type, debt source, currency, language) and gives verified shortcuts for multi-step reports.
 ---
 
 # Work with SUMIT
 
-Skill version: 0.1.4
+Skill version: 0.1.5
 
 Use the SUMIT tools available in the current connection. The connection determines the company, and its permissions and active modules determine which operations are available. Treat the live tool descriptions and schemas as authoritative. If an operation is unavailable, explain what is missing and continue with any available information that helps answer the request.
 
@@ -40,5 +40,5 @@ Before a multi-step task, such as a ledger, a reconciliation or a period report,
 
 ## Skill updates and feedback
 
-- Once per conversation, alongside the first SUMIT tool call, check whether a newer version of this skill exists. If one does, offer the update at the end of your reply, and install it only after the user agrees. Follow `references/self-update.md`.
+- If the user asks which version they have or whether there is an update, follow `references/self-update.md`. Don't check for updates on your own, and never download or install anything.
 - After a task, look back at how it went. If it took trial and error, or you or the user found a way that this skill doesn't describe, ask yourself: *what, known up front, would have made this shorter or more accurate?* If the answer is general and would help other users, offer to submit it as suggested skill knowledge. Also offer a problem report when a tool failed twice or the user corrected you, and an improvement request when something isn't supported. Make at most one offer per conversation. If the user asks to report or suggest something, do it right away. Follow `references/feedback.md`.
