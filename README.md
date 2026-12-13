@@ -1,7 +1,7 @@
 # SUMIT
 
-Look up invoices, receipts, and payment activity from your connected SUMIT
-organization, directly from a conversation with Claude. סאמיט – חשבוניות,
+Look up, issue and send invoices and receipts, and review payment activity
+in your connected SUMIT organization, directly from a conversation with Claude. סאמיט – חשבוניות,
 קבלות ותשלומים.
 
 ## What it does
@@ -11,6 +11,8 @@ organization, directly from a conversation with Claude. סאמיט – חשבו�
   document to see its line items and totals.
 - Summarize successful and failed payments for a date range.
 - Look up customers and check balances and outstanding debt.
+- Issue, send or cancel documents and record expenses. Claude confirms the
+  customer, document type and amount with you before any change.
 - Review operating profit by period.
 
 The tools available to you depend on the modules enabled in your SUMIT

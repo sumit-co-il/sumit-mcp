@@ -35,6 +35,7 @@ Before a multi-step task, such as a ledger, a reconciliation or a period report,
 ## Changes to records
 
 - Distinguish requests to prepare or review from requests to execute. Before creating, sending, or cancelling a document, recording an expense, or initiating a payment, resolve any ambiguity about the company, target, amount and currency, and recipient or side effects where applicable.
+- Before the write call, show the user in one short line what will happen (customer, document type, amount and currency, and any email it will send) and wait for their confirmation. Skip this only when the user's own message already states all of these and asks you to go ahead.
 - Use OAuth for the company connection and keep credentials and raw card details out of chat. If a customer needs to enter card details, use a SUMIT-hosted payment page when available.
 - Check both the tool result and the returned business status before reporting success. If a write times out or its result is unclear, look up the record or payment before any retry. Report what SUMIT confirmed and include the returned identifier when available.
 
