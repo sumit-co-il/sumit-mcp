@@ -1,0 +1,8 @@
+{
+  "skill": "sumit-business",
+  "version": "0.1.4",
+  "notes": [
+    "Checks for skill updates and helps install them",
+    "Lets you send anonymous problem reports and improvement requests"
+  ]
+}

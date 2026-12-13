@@ -5,6 +5,8 @@ description: Use the connected SUMIT app to find customers and invoices, check b
 
 # Work with SUMIT
 
+Skill version: 0.1.4
+
 Use the SUMIT tools available in the current connection. The connection determines the company, and its permissions and active modules determine which operations are available. Treat the live tool descriptions and schemas as authoritative. If an operation is unavailable, explain what is missing and continue with any available information that helps answer the request.
 
 Resolve customer, document, and payment IDs within the connected company. If several records match, show the smallest set of distinguishing details and ask which record the user means. Use the user's language and preserve the spelling of names and document references returned by SUMIT.
@@ -31,3 +33,8 @@ Resolve customer, document, and payment IDs within the connected company. If sev
 - Distinguish requests to prepare or review from requests to execute. Before creating, sending, or cancelling a document, recording an expense, or initiating a payment, resolve any ambiguity about the company, target, amount and currency, and recipient or side effects where applicable.
 - Use OAuth for the company connection and keep credentials and raw card details out of chat. If a customer needs to enter card details, use a SUMIT-hosted payment page when available.
 - Check both the tool result and the returned business status before reporting success. If a write times out or its result is unclear, look up the record or payment before any retry. Report what SUMIT confirmed and include the returned identifier when available.
+
+## Skill updates and feedback
+
+- Once per conversation, alongside the first SUMIT tool call, check whether a newer version of this skill exists. If one does, offer the update at the end of your reply, and install it only after the user agrees. Follow `references/self-update.md`.
+- When a tool failed twice, the user corrected you, a request isn't supported, or the user wishes something worked differently, offer once per conversation to send an anonymous problem report or improvement request. If the user asks to report or suggest something, do it right away. Follow `references/feedback.md`.

@@ -1,0 +1,36 @@
+name: SUMIT skill - problem report
+description: Anonymous problem report about the SUMIT skill or connector (usually pre-filled by the AI assistant). Do not include personal or business data.
+title: "[problem] "
+labels: ["skill-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is **public**. Please make sure it contains no names, tax IDs, emails, phone numbers, amounts or document numbers.
+  - type: input
+    id: task
+    attributes:
+      label: Task
+      description: What kind of task was attempted (e.g. "issue tax invoice-receipt").
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tools called (in order)
+      description: Tool names, with error codes in parentheses.
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: what_worked
+    attributes:
+      label: What eventually worked
+  - type: input
+    id: skill_version
+    attributes:
+      label: Skill version
+      description: Optional.
