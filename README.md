@@ -30,14 +30,32 @@ when something is unavailable instead of guessing.
 The connected organization is the access boundary: Claude only sees records
 of the organization you connected.
 
+## Updates and feedback
+
+- **Updates.** Once per conversation, the skill checks `latest.json` in this repository and, if
+  a newer version exists, offers to update. It installs only after you agree. Plugins installed
+  from an app directory update through that directory.
+- **Learning from use.** When a task took trial and error, or a shorter route turned up, Claude
+  may offer to suggest that knowledge to the skill. Reviewed suggestions are added to
+  `references/recipes.md`, so the next user gets the short route from the start.
+- **Problems and ideas.** When something fails or isn't supported, Claude may offer to send an
+  anonymous problem report or improvement request. It makes at most one offer per conversation,
+  across all three kinds. You can also just say "I have a
+  suggestion for the SUMIT skill". Reports become public issues in this repository, with no
+  names, amounts or ID numbers, and only after you submit them yourself.
+  [Suggest skill knowledge](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-knowledge.yml) ·
+  [Report a problem](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-problem.yml) ·
+  [Suggest an improvement](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-request.yml)
+
 ## Data
 
-The plugin has no code of its own and stores nothing. When you ask a
+The plugin stores nothing. Its only code is an optional script the skill can run, with your
+approval, to update itself from this repository. When you ask a
 question, Claude sends the filters and identifiers needed for the lookup
 (such as date ranges, document numbers, or customer names) to the SUMIT MCP
 server at `api.sumit.co.il`, and receives the matching records from your
 SUMIT organization. Credentials are handled through OAuth and are never
-entered in chat.
+entered in chat. The update check reads `latest.json` from GitHub and sends no SUMIT data.
 
 ## Support
 

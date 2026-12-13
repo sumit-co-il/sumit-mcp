@@ -1,0 +1,35 @@
+name: Check skill version
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "latest.json"
+      - "plugin.json"
+      - ".claude-plugin/plugin.json"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Versions agree and are bumped
+        run: |
+          skill=$(grep -m1 '^Skill version: ' skills/sumit-business/SKILL.md | cut -d' ' -f3)
+          latest=$(jq -r .version latest.json)
+          claude=$(jq -r .version .claude-plugin/plugin.json)
+          openai=$(jq -r .version plugin.json)
+          echo "SKILL.md=$skill latest.json=$latest .claude-plugin=$claude plugin.json=$openai"
+          if [ -z "$skill" ]; then echo "::error file=skills/sumit-business/SKILL.md::Missing 'Skill version:' line"; exit 1; fi
+          for v in "$latest" "$claude" "$openai"; do
+            if [ "$v" != "$skill" ]; then
+              echo "::error::All versions must match: installed skills compare against latest.json, and plugins only update when plugin.json changes"; exit 1
+            fi
+          done
+          if git diff --quiet "origin/${{ github.base_ref }}"...HEAD -- skills/; then exit 0; fi
+          base=$(git show "origin/${{ github.base_ref }}:.claude-plugin/plugin.json" 2>/dev/null | jq -r .version || true)
+          if [ -n "$base" ] && [ "$(printf '%s\n%s\n' "$base" "$skill" | sort -V | tail -1)" = "$base" ]; then
+            echo "::error::Skill changed: bump the version above $base (SKILL.md, latest.json, both plugin.json)"; exit 1
+          fi

@@ -1,0 +1,9 @@
+{
+  "skill": "sumit-business",
+  "version": "0.1.4",
+  "notes": [
+    "Knows SUMIT's enum values (document types, debt sources and more)",
+    "Checks for skill updates and helps install them",
+    "Suggests what it learned, and lets you report problems and request improvements"
+  ]
+}

@@ -5,9 +5,15 @@ description: Use the connected SUMIT app to find customers and invoices, check b
 
 # Work with SUMIT
 
+Skill version: 0.1.4
+
 Use the SUMIT tools available in the current connection. The connection determines the company, and its permissions and active modules determine which operations are available. Treat the live tool descriptions and schemas as authoritative. If an operation is unavailable, explain what is missing and continue with any available information that helps answer the request.
 
 Resolve customer, document, and payment IDs within the connected company. If several records match, show the smallest set of distinguishing details and ask which record the user means. Use the user's language and preserve the spelling of names and document references returned by SUMIT.
+
+Enum parameters (document types, debt sources, search modes, payment types, language, currency) appear as bare numbers in the tool schemas. Map them with `references/enums.md`, which also lists verified behaviour such as the debt sign. Never guess a value.
+
+Before a multi-step task, such as a ledger, a reconciliation or a period report, check `references/recipes.md` for a verified shorter route.
 
 ## Customers and balances
 
@@ -31,3 +37,8 @@ Resolve customer, document, and payment IDs within the connected company. If sev
 - Distinguish requests to prepare or review from requests to execute. Before creating, sending, or cancelling a document, recording an expense, or initiating a payment, resolve any ambiguity about the company, target, amount and currency, and recipient or side effects where applicable.
 - Use OAuth for the company connection and keep credentials and raw card details out of chat. If a customer needs to enter card details, use a SUMIT-hosted payment page when available.
 - Check both the tool result and the returned business status before reporting success. If a write times out or its result is unclear, look up the record or payment before any retry. Report what SUMIT confirmed and include the returned identifier when available.
+
+## Skill updates and feedback
+
+- Once per conversation, alongside the first SUMIT tool call, check whether a newer version of this skill exists. If one does, offer the update at the end of your reply, and install it only after the user agrees. Follow `references/self-update.md`.
+- After a task, look back at how it went. If it took trial and error, or you or the user found a way that this skill doesn't describe, ask yourself: *what, known up front, would have made this shorter or more accurate?* If the answer is general and would help other users, offer to submit it as suggested skill knowledge. Also offer a problem report when a tool failed twice or the user corrected you, and an improvement request when something isn't supported. Make at most one offer per conversation. If the user asks to report or suggest something, do it right away. Follow `references/feedback.md`.
