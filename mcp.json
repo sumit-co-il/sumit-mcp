@@ -14,7 +14,7 @@
               "tokenEndpointAuthMethod": "client_secret_basic"
             },
             "baseScopes": [
-              "full"
+              "readonly"
             ],
             "defaultScopes": [],
             "oidcEnabled": false
