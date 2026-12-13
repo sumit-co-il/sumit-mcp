@@ -1,0 +1,29 @@
+name: SUMIT skill - suggested knowledge
+description: Something the skill should know up front, learned while working with SUMIT (usually pre-filled by the AI assistant). Do not include personal or business data.
+title: "[knowledge] "
+labels: ["skill-knowledge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is **public**. Please make sure it contains no names, tax IDs, emails, phone numbers, amounts or document numbers.
+  - type: textarea
+    id: knowledge
+    attributes:
+      label: What the skill should know
+      description: Written as an instruction, e.g. "To build a customer ledger, use … with … and group by …".
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools and parameters that worked (in order)
+  - type: input
+    id: savings
+    attributes:
+      label: What it saves
+      description: e.g. "9 calls -> 3; avoids guessing the document type"
+  - type: input
+    id: skill_version
+    attributes:
+      label: Skill version

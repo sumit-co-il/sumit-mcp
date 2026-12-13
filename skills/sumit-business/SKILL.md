@@ -11,6 +11,10 @@ Use the SUMIT tools available in the current connection. The connection determin
 
 Resolve customer, document, and payment IDs within the connected company. If several records match, show the smallest set of distinguishing details and ask which record the user means. Use the user's language and preserve the spelling of names and document references returned by SUMIT.
 
+Enum parameters (document types, debt sources, search modes, payment types, language, currency) appear as bare numbers in the tool schemas. Map them with `references/enums.md`, which also lists verified behaviour such as the debt sign. Never guess a value.
+
+Before a multi-step task, such as a ledger, a reconciliation or a period report, check `references/recipes.md` for a verified shorter route.
+
 ## Customers and balances
 
 - Use `accounting_customers_list` to look up a customer by name or a known exact email, phone, or registered company number. Name matching is partial and supplied filters are combined. Use `accounting_customers_get` with the returned internal `CustomerID` when the user needs more detail.
@@ -37,4 +41,4 @@ Resolve customer, document, and payment IDs within the connected company. If sev
 ## Skill updates and feedback
 
 - Once per conversation, alongside the first SUMIT tool call, check whether a newer version of this skill exists. If one does, offer the update at the end of your reply, and install it only after the user agrees. Follow `references/self-update.md`.
-- When a tool failed twice, the user corrected you, a request isn't supported, or the user wishes something worked differently, offer once per conversation to send an anonymous problem report or improvement request. If the user asks to report or suggest something, do it right away. Follow `references/feedback.md`.
+- After a task, look back at how it went. If it took trial and error, or you or the user found a way that this skill doesn't describe, ask yourself: *what, known up front, would have made this shorter or more accurate?* If the answer is general and would help other users, offer to submit it as suggested skill knowledge. Also offer a problem report when a tool failed twice or the user corrected you, and an improvement request when something isn't supported. Make at most one offer per conversation. If the user asks to report or suggest something, do it right away. Follow `references/feedback.md`.

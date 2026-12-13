@@ -35,10 +35,15 @@ of the organization you connected.
 - **Updates.** Once per conversation, the skill checks `latest.json` in this repository and, if
   a newer version exists, offers to update. It installs only after you agree. Plugins installed
   from an app directory update through that directory.
-- **Problems and ideas.** When something fails or isn't supported, Claude may offer once to
-  send an anonymous problem report or improvement request. You can also just say "I have a
+- **Learning from use.** When a task took trial and error, or a shorter route turned up, Claude
+  may offer to suggest that knowledge to the skill. Reviewed suggestions are added to
+  `references/recipes.md`, so the next user gets the short route from the start.
+- **Problems and ideas.** When something fails or isn't supported, Claude may offer to send an
+  anonymous problem report or improvement request. It makes at most one offer per conversation,
+  across all three kinds. You can also just say "I have a
   suggestion for the SUMIT skill". Reports become public issues in this repository, with no
   names, amounts or ID numbers, and only after you submit them yourself.
+  [Suggest skill knowledge](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-knowledge.yml) ·
   [Report a problem](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-problem.yml) ·
   [Suggest an improvement](https://github.com/sumit-co-il/sumit-mcp/issues/new?template=skill-request.yml)
 
