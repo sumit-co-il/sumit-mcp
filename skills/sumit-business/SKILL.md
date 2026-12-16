@@ -5,7 +5,7 @@ description: Use when the user works with SUMIT (סאמיט) through the connect
 
 # Work with SUMIT
 
-Skill version: 0.1.5
+Skill version: 0.1.6
 
 Use the SUMIT tools available in the current connection. The connection determines the company, and its permissions and active modules determine which operations are available. Treat the live tool descriptions and schemas as authoritative. If an operation is unavailable, explain what is missing and continue with any available information that helps answer the request.
 
