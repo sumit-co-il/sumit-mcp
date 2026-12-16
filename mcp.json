@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://app.sumit.co.il/oauth/authorize",
+            "tokenUrl": "https://app.sumit.co.il/oauth/token",
             "client": {
               "mode": "provided",
               "clientId": "dc9089e99a7142c688aa0e564b3c5436",
