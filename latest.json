@@ -1,9 +1,9 @@
 {
   "skill": "sumit-business",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "notes": [
+    "Platform-neutral plugin description and documentation",
     "Triggers on Hebrew requests (חשבונית, קבלה, חוב, כרטסת and more)",
-    "Checks for updates only when you ask, and installs nothing itself",
     "Knows SUMIT's enum values and verified shortcuts for reports"
   ]
 }

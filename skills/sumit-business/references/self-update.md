@@ -16,15 +16,15 @@ Updates arrive through the app or plugin manager that installed it.
 
 ## How the user updates
 
-- **Claude Code plugin:** run `claude plugin update <name>@<marketplace>` (find the name with
-  `claude plugin list`), or open `/plugin`, find SUMIT under Installed and update it there.
-  Turning on auto-update for the marketplace keeps it current.
-- **claude.ai, Claude Desktop, ChatGPT or another app directory:** the app updates the plugin
+- **Plugin installed from a marketplace in a command-line tool:** run that tool's plugin update
+  command, or open its plugin manager, find SUMIT under Installed and update it there. Turning on
+  auto-update for the marketplace keeps it current.
+- **Plugin installed from an app's plugin or connector directory:** the app updates the plugin
   once the new version is published there. Nothing to do.
 - **Skill uploaded as a ZIP, or copied into a skills folder:** download the repository from
   https://github.com/sumit-co-il/sumit-mcp (Code → Download ZIP), take the
-  `skills/sumit-business` folder, and replace the old one. For claude.ai: zip that folder (the
-  folder at the top level of the zip), then Settings → Capabilities → Skills → remove the old
-  skill → upload the new zip. If their organization provides the skill, they should ask its admin.
+  `skills/sumit-business` folder, and replace the old one. If the app takes skills as a ZIP
+  upload: zip that folder (the folder at the top level of the zip), remove the old skill in the
+  app's skills settings, and upload the new zip. If their organization provides the skill, they should ask its admin.
 
 The new version applies from the next conversation.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sumit",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Find, issue and send invoices and receipts, check customer balances, and review payment activity for your connected SUMIT organization.",
   "author": {
     "name": "SUMIT Always On It Ltd."
@@ -31,7 +31,7 @@
         "developerName": "SUMIT Always On It Ltd.",
         "displayName": "SUMIT",
         "logo": "./assets/sumit-icon.png",
-        "longDescription": "Look up, issue and send invoices, receipts and other documents in your connected SUMIT organization. Find a document by number, review its details, check who owes you money, or summarize payments for a date range. Before creating, sending or cancelling a document, Claude confirms the customer, document type and amount with you. Available tools depend on your SUMIT modules and connection permissions.",
+        "longDescription": "Look up, issue and send invoices, receipts and other documents in your connected SUMIT organization. Find a document by number, review its details, check who owes you money, or summarize payments for a date range. Before creating, sending or cancelling a document, the assistant confirms the customer, document type and amount with you. Available tools depend on your SUMIT modules and connection permissions.",
         "shortDescription": "Invoicing & Payments",
         "supportURL": "https://www.sumit.co.il/contact",
         "websiteURL": "https://www.sumit.co.il/",
@@ -98,7 +98,7 @@
         "countries": [
           "IL"
         ],
-        "release_notes": "0.1.5: The skill now recognizes Hebrew requests, maps SUMIT's numeric enum values, and no longer checks for updates on its own. Look up, issue and send invoices and receipts, check balances, and review payment activity for a connected organization, with confirmation before any change."
+        "release_notes": "0.1.6: Clearer, platform-neutral plugin description and documentation. Look up, issue and send invoices and receipts, check balances, and review payment activity for a connected organization, with confirmation before any change."
       }
     }
   }
