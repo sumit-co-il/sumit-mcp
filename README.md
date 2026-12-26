@@ -12,7 +12,7 @@ in your connected SUMIT organization, directly from a conversation with your AI 
 - Summarize successful and failed payments for a date range.
 - Look up customers and check balances and outstanding debt.
 - Issue, send or cancel documents and record expenses. The assistant confirms the
-  customer, document type and amount with you before any change.
+  business, customer, document type and amount with you before any change.
 - Review operating profit by period.
 
 The tools available to you depend on the modules enabled in your SUMIT
@@ -30,7 +30,9 @@ when something is unavailable instead of guessing.
    - "Show this month's expense receipts."
 
 The connected organization is the access boundary: the assistant only sees records
-of the organization you connected.
+of the organization you connected. If you represent clients or manage several businesses,
+the assistant asks whether a change is for your own office, your main business or a client.
+To act in another business, connect SUMIT to that business first.
 
 ## Updates and feedback
 

@@ -5,7 +5,7 @@ description: Use when the user works with SUMIT (סאמיט) through the connect
 
 # Work with SUMIT
 
-Skill version: 0.1.6
+Skill version: 0.1.7
 
 Use the SUMIT tools available in the current connection. The connection determines the company, and its permissions and active modules determine which operations are available. Treat the live tool descriptions and schemas as authoritative. If an operation is unavailable, explain what is missing and continue with any available information that helps answer the request.
 
@@ -14,6 +14,18 @@ Resolve customer, document, and payment IDs within the connected company. If sev
 Enum parameters (document types, debt sources, search modes, payment types, language, currency) appear as bare numbers in the tool schemas. Map them with `references/enums.md`, which also lists verified behaviour such as the debt sign. Never guess a value.
 
 Before a multi-step task, such as a ledger, a reconciliation or a period report, check `references/recipes.md` for a verified shorter route.
+
+## Which business
+
+Some users can access several businesses in SUMIT. Typical cases are representatives (מייצגים: accountants, bookkeepers, tax advisers) and owners of more than one business. An action in the wrong business creates real documents in someone else's books, so settle the business before any change.
+
+- **Identify the connected business.** Before the first change in a conversation, and again after any connection switch, call `website_companies_getdetails` and note the business name and registered number. If it is unavailable, ask the user which business is connected.
+- **Recognize a user with several businesses.** Signs are that they say they represent clients or run several businesses, more than one SUMIT connection is present, a tool offers a choice of business, or they name a business other than the connected one. Don't infer it from the connected business alone, and don't question a user who shows none of these signs.
+- **Ask when it isn't explicit.** If such a user requests a change without naming the business, ask one short question, naming the connected business: is this for their own office, their main business, or one of their clients (and which)? In Hebrew, for example: "החיבור הנוכחי הוא לעסק X. לבצע את הפעולה במשרד שלך, בעסק הראשי, או עבור אחד הלקוחות שלך (איזה)?" Don't take the connected business as the answer.
+- **Separate the two meanings of "client".** "An invoice for client Y" can mean the office bills Y (issued in the office's business, Y is the customer) or Y bills its own customer (issued in Y's business). If the request fits both, ask which one.
+- **Stop on a mismatch.** If the intended business isn't the connected one, make no change. Say which business is connected and that the user needs to connect SUMIT to the intended one, or use its connection if one is present. Then identify the business again before continuing.
+- **Keep businesses apart.** The answer holds for later changes in the same business. Ask again when the user moves to another client or the target becomes unclear. Never reuse customer, document or payment IDs from one business in another.
+- **Lookups don't need the question** unless the target is unclear, but name the business in the answer when the user has several.
 
 ## Customers and balances
 
@@ -34,8 +46,8 @@ Before a multi-step task, such as a ledger, a reconciliation or a period report,
 
 ## Changes to records
 
-- Distinguish requests to prepare or review from requests to execute. Before creating, sending, or cancelling a document, recording an expense, or initiating a payment, resolve any ambiguity about the company, target, amount and currency, and recipient or side effects where applicable.
-- Before the write call, show the user in one short line what will happen (customer, document type, amount and currency, and any email it will send) and wait for their confirmation. Skip this only when the user's own message already states all of these and asks you to go ahead.
+- Distinguish requests to prepare or review from requests to execute. Before creating, sending, or cancelling a document, recording an expense, or initiating a payment, settle the business (see "Which business") and resolve any ambiguity about the target, amount and currency, and recipient or side effects where applicable.
+- Before the write call, show the user in one short line what will happen (the business it is done in, customer, document type, amount and currency, and any email it will send) and wait for their confirmation. Skip this only when the user's own message already states all of these and asks you to go ahead. For a user with one business, the business counts as stated. For a user with several, they must have named it, and it must match the connected one.
 - Use OAuth for the company connection and keep credentials and raw card details out of chat. If a customer needs to enter card details, use a SUMIT-hosted payment page when available.
 - Check both the tool result and the returned business status before reporting success. If a write times out or its result is unclear, look up the record or payment before any retry. Report what SUMIT confirmed and include the returned identifier when available.
 
