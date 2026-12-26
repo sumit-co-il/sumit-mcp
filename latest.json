@@ -1,7 +1,8 @@
 {
   "skill": "sumit-business",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "notes": [
+    "Confirms which business to act in when you represent or manage several",
     "Platform-neutral plugin description and documentation",
     "Triggers on Hebrew requests (חשבונית, קבלה, חוב, כרטסת and more)",
     "Knows SUMIT's enum values and verified shortcuts for reports"
